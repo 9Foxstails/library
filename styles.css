@@ -1,12 +1,87 @@
-*{
+/*GENERAL*/
+
+
+* {
   margin: 0px;
 }
 
+:root {
+  --padding: 1rem;
+  --color-main: #e4d5b7;
+}
+
+h1 {
+  font-family: "Monsieur La Doulaise";
+  font-weight: lighter;
+  font-size: 3rem;
+}
+
+body {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+
+  position: relative;
+}
+
+
+/*FONTS*/
+
 /*HEADER*/
-header{
+header {
   display: flex;
   justify-content: center;
   border: 2px solid black;
-  background: radial-gradient(circle,rgba(153, 102, 51, 1) 25%, rgba(204, 170, 102, 1) 100%);
+  background: radial-gradient(circle, rgba(153, 102, 51, 1) 25%, rgba(204, 170, 102, 1) 100%);
+}
 
+/*MAIN*/
+main {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(125px, 1fr));
+  gap: 1rem;
+  align-content: start;
+  flex: 1;
+
+  padding: var(--padding);
+  background-color: var(--color-main)
+}
+
+.child {
+  font-family: "Mrs Saint Delafield";
+  font-size: 2rem;
+  padding: 1rem;
+  background-color: aqua;
+  height: 200px;
+  text-align: center;
+}
+
+.formContainer {
+  position: absolute;
+}
+
+body>div{
+  display: flex;
+  justify-content: center;
+  background-color: var(--color-main)
+}
+
+.addBookBtn {
+  font-family: "Mrs Saint Delafield";
+  font-size: 2rem;
+  min-height: 40px;
+  width: clamp(200px, 30vh, 400px);
+  align-self: center;
+}
+
+.ghostTown {
+  flex: 2;
+  background-color: var(--color-main)
+}
+
+/*FOOTER*/
+footer {
+  display: flex;
+  justify-content: center;
+  border: 2px solid black;
 }
