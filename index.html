@@ -21,32 +21,29 @@
   </header>
   <main id="main">
     <div class="child">2</div>
-    <div class="child">1</div>
-    <div class="child">1</div>
-    <div class="child">1</div>
-    <div class="child">1</div>
-    <div class="child">1</div>
-    <div class="child">1</div>
-    <div class="child">1</div>
   </main>
   <dialog>
     <form action="" method="dialog">
       <div>
         <label for="name">Title</label>
-        <input type="text" name="name" id="name" required>
+        <input type="text" name="name" id="name" placeholder="" required>
       </div>
       <div>
         <label for="author">Author</label>
-        <input type="text" name="author" id="author" required>
+        <input pattern="[^0-9]*" type="text" name="author" id="author" placeholder="" required>
       </div>
       <div>
         <label for="pages">Pages</label>
-        <input type="number" name="pages" id="pages" required>
+        <input min="1" max="100000" pattern="[0-9]*" type="number" name="pages" id="pages" placeholder="" required>
       </div>
-      <button>ok</button>
+      <div>
+        <label for="read">Read</label>
+        <input type="checkbox" name="read" id="read" value="off">
+      </div>
+      <input type="submit">
     </form>
   </dialog>
-  <button onclick="formReveal()" class="addBookBtn">New Book</button>
+  <div ><button onclick="formReveal()" class="addBookBtn">New Book</button></div>
   <div class="ghostTown"></div>
   
   <footer>
