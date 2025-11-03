@@ -3,8 +3,6 @@ let main = document.querySelector('main');
 let addBtn = document.querySelector('.addBookBtn');
 let dialog = document.querySelector('dialog');
 
-let empty = "";
-
 
 
 //array of book objects
@@ -17,19 +15,35 @@ function Book(name, author, pages, read, id) {
   this.pages = pages;
   this.read = read;
   this.id = id;
+  this.toggleRead=function(e){
+    if(read){
+      read=false;
+      e.target.innerHTML=`not read`
+    }
+    else{
+      read=true;
+      e.target.innerHTML=`read`
+    }
+  };
 }
 
 //rng books to fill array. DELETE later
-let book1 = new Book('the builder', 'bob', 22, false, crypto.randomUUID());
-let book2 = new Book('the singer', 'james', 20, true, crypto.randomUUID());
-let book3 = new Book('the miller', 'ralph', 21, false, crypto.randomUUID());
-let book4 = new Book('the killer', 'lauren',  20, false, crypto.randomUUID());
+let book1 = new Book('For Whom the Bell Tolls', 'Ernest Hemingway', 471, false, crypto.randomUUID());
+let book2 = new Book('The Call of the Wild', 'Jack London', 	232, true, crypto.randomUUID());
+let book3 = new Book('Four Quartets', 'T.S. Eliot', 40, false, crypto.randomUUID());
+let book4 = new Book('East of Eden', 'John Steinbeck',  640, false, crypto.randomUUID());
 
 
-//function to add books
-function addBookToLibrary(book) {
-
+//function to show books
+function displayBook(book) {
+  let id=book.id
+  
+   if(document.getElementById(id)){
+    return 0;
+   }
+  
   let random = document.createElement('div');
+  let btn = document.createElement('button');
   main.appendChild(random);
   random.classList = 'child';
 
@@ -49,43 +63,36 @@ function addBookToLibrary(book) {
         newDiv.textContent= `${book.pages} pages`;
         break;
       case "read":
+        newDiv.classList = `readBtn`;
+        newDiv.addEventListener(`click`, book.toggleRead);
         if (book[property]){
           newDiv.textContent= `read`;
         }
-        
         else{
           newDiv.textContent=`not read`;
         }
-
     }
   }
-
-  
-  
-
-  
-  let btn = document.createElement('button');
   random.appendChild(btn);
   btn.classList = 'removeBtn'
   btn.innerHTML = "-"
   btn.id = book.id;
   btn.addEventListener('click', removeBookFromLibrary);
+  console.log(document.getElementById(btn.id));
   
 }
 
 //function to remove books
 function removeBookFromLibrary(e) {
-  console.log(bookLibrary);
   let string = e.target.id;
   let book = bookLibrary.find(e => e.id == string)
   let index = bookLibrary.indexOf(book);
+
   if (index > -1) {
     bookLibrary.splice(index, 1);
     main.removeChild(e.target.parentElement);
   }
-  
-  console.log(e.target);
-  console.log(bookLibrary);
+  console.log(bookLibrary)
 }
 
 
@@ -95,29 +102,12 @@ bookLibrary.push(book2);
 bookLibrary.push(book3);
 bookLibrary.push(book4);
 
+
 bookLibrary.forEach((e) => {
-  addBookToLibrary(e)
+  displayBook(e)
 });
 
-//function to display books on page
-
-// bookLibrary.forEach((e)=>console.log(e.author));
-
-// for (let i in bookLibrary){
-//   console.log(bookLibrary[i])
-// }
-
-// for (let i=0;i<bookLibrary.length;i++)
-// {
-//   console.log(bookLibrary[i]);
-// }
-
-// console.log(bookLibrary);
-
-//addBookToLibrary();
-console.log(main);
-
-//btn function to reveal forminter
+//btn function to reveal form
 function formReveal() {
   dialog.showModal();
 }
@@ -135,12 +125,13 @@ function getInputs() {
     let book = new Book(name.value, author.value, pages.value, read.value, crypto.randomUUID());
     bookLibrary.push(book);
     console.log(book.author)
-    addBookToLibrary(book);
-    console.log(book);
     document.querySelector("form").reset();
     dialog.close();
+    bookLibrary.forEach((e) => {
+    displayBook(e)});
   }
 
+  console.log(bookLibrary);
   return 0;
 }
 
