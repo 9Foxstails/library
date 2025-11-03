@@ -11,19 +11,19 @@ let empty = "";
 let bookLibrary = [];
 
 //book constructor
-function Book(author, name, pages, read, id) {
-  this.author = author;
+function Book(name, author, pages, read, id) {
   this.name = name;
+  this.author = author;
   this.pages = pages;
   this.read = read;
   this.id = id;
 }
 
 //rng books to fill array. DELETE later
-let book1 = new Book('bob', 'the builder', 22, false, crypto.randomUUID());
-let book2 = new Book('james', 'the singer', 20, false, crypto.randomUUID());
-let book3 = new Book('ralph', 'the miller', 21, false, crypto.randomUUID());
-let book4 = new Book('lauren', 'the killer', 20, false, crypto.randomUUID());
+let book1 = new Book('the builder', 'bob', 22, false, crypto.randomUUID());
+let book2 = new Book('the singer', 'james', 20, true, crypto.randomUUID());
+let book3 = new Book('the miller', 'ralph', 21, false, crypto.randomUUID());
+let book4 = new Book('the killer', 'lauren',  20, false, crypto.randomUUID());
 
 
 //function to add books
@@ -32,21 +32,36 @@ function addBookToLibrary(book) {
   let random = document.createElement('div');
   main.appendChild(random);
   random.classList = 'child';
+
+  for(property in book){
+
+    let newDiv=document.createElement('div')
+    random.appendChild(newDiv);
+
+    switch (property){
+      case "name":
+        newDiv.textContent = `${book.name}`;
+        break;
+      case "author":
+        newDiv.textContent = `by ${book.author}`;
+        break;
+      case "pages":
+        newDiv.textContent= `${book.pages} pages`;
+        break;
+      case "read":
+        if (book[property]){
+          newDiv.textContent= `read`;
+        }
+        
+        else{
+          newDiv.textContent=`not read`;
+        }
+
+    }
+  }
+
   
-  //div title
-  let title = document.createElement('div');
-  random.appendChild(title);
-  title.textContent = `${book.name}`;
-
-  //div author
-  let author = document.createElement('div');
-  random.appendChild(author);
-  author.textContent = `by ${book.author}`;
-
-  //div pages
-  let pages = document.createElement('div');
-  random.appendChild(pages);
-  pages.textContent = `${book.pages} pages`;
+  
 
   
   let btn = document.createElement('button');
@@ -111,13 +126,13 @@ addBtn.addEventListener('click', formReveal);
 
 //function to get inputs about books
 function getInputs() {
-  let author = document.querySelector("form input[id='author']");
   let name = document.querySelector("form input[id='name']");
+  let author = document.querySelector("form input[id='author']");
   let pages = document.querySelector("form input[id='pages']");
   let read = document.querySelector("form input[id='read']");
 
   if (author.checkValidity() && name.checkValidity() && pages.checkValidity()) {
-    let book = new Book(author.value, name.value, pages.value, read.value, crypto.randomUUID());
+    let book = new Book(name.value, author.value, pages.value, read.value, crypto.randomUUID());
     bookLibrary.push(book);
     console.log(book.author)
     addBookToLibrary(book);
