@@ -77,9 +77,7 @@ function displayBook(book) {
   btn.classList = 'removeBtn'
   btn.innerHTML = "-"
   btn.id = book.id;
-  btn.addEventListener('click', removeBookFromLibrary);
-  console.log(document.getElementById(btn.id));
-  
+  btn.addEventListener('click', removeBookFromLibrary);  
 }
 
 //function to remove books
@@ -92,7 +90,7 @@ function removeBookFromLibrary(e) {
     bookLibrary.splice(index, 1);
     main.removeChild(e.target.parentElement);
   }
-  console.log(bookLibrary)
+  
 }
 
 
@@ -101,7 +99,6 @@ bookLibrary.push(book1);
 bookLibrary.push(book2);
 bookLibrary.push(book3);
 bookLibrary.push(book4);
-
 
 bookLibrary.forEach((e) => {
   displayBook(e)
@@ -124,18 +121,15 @@ function getInputs() {
   if (author.checkValidity() && name.checkValidity() && pages.checkValidity()) {
     let book = new Book(name.value, author.value, pages.value, read.value, crypto.randomUUID());
     bookLibrary.push(book);
-    console.log(book.author)
     document.querySelector("form").reset();
     dialog.close();
     bookLibrary.forEach((e) => {
     displayBook(e)});
   }
 
-  console.log(bookLibrary);
   return 0;
 }
 
 let dialogBtn = document.querySelector("form input[type='submit']");
 dialogBtn.addEventListener('click', getInputs);
-console.log(dialogBtn);
 
