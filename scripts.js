@@ -9,24 +9,27 @@ let dialog = document.querySelector('dialog');
 let bookLibrary = [];
 
 //book constructor
-function Book(name, author, pages, read, id) {
-  this.name = name;
-  this.author = author;
-  this.pages = pages;
-  this.read = read;
-  this.id = id;
-  this.toggleRead=function(e){
-    if(read){
-      read=false;
-      e.target.innerHTML=`not read`
+class Book {
+
+  constructor(name, author, pages, read, id) {
+    this.name = name;
+    this.author = author;
+    this.pages = pages;
+    this.read = read;
+    this.id = id;
+  }
+
+  toggleRead(e) {
+    if (read) {
+      read = false;
+      e.target.innerHTML = `not read`
     }
-    else{
-      read=true;
-      e.target.innerHTML=`read`
+    else {
+      read = true;
+      e.target.innerHTML = `read`
     }
   };
 }
-
 //rng books to fill array. DELETE later
 let book1 = new Book('For Whom the Bell Tolls', 'Ernest Hemingway', 471, false, crypto.randomUUID());
 let book2 = new Book('The Call of the Wild', 'Jack London', 	232, true, crypto.randomUUID());
